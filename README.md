@@ -1,5 +1,7 @@
 # FMCSA DOT & MC Number Lookup — Free MCP Server, OpenAPI & Carrier Verification Tools (2026)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lucida89-fmcsa-dot-lookup-mcp-3d2a6630/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lucida89-fmcsa-dot-lookup-mcp-3d2a6630)
+
 [![MCP Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(2025--03--26)-1d4ed8)](https://api.dotnumbercheck.com/mcp)
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-047857)](https://api.dotnumbercheck.com/openapi.json)
 [![Coverage](https://img.shields.io/badge/FMCSA%20Coverage-4.54M%2B%20US%20Carriers-0f172a)](https://dotnumbercheck.com/)
