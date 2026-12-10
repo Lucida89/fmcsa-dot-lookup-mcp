@@ -1,0 +1,35 @@
+{
+  "name": "fmcsa-dot-lookup-mcp",
+  "version": "1.0.0",
+  "description": "Free keyless FMCSA USDOT & MC carrier verification MCP Server configs, OpenAPI 3.1 spec, and Node.js CLI covering 4.54M+ U.S. motor carriers and live L&I insurance filings.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://dotnumbercheck.com/api-docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lucida89/fmcsa-dot-lookup-mcp.git"
+  },
+  "bin": {
+    "fmcsa-lookup": "./examples/cli-lookup.mjs"
+  },
+  "scripts": {
+    "lookup": "node examples/cli-lookup.mjs",
+    "mcp-demo": "node examples/mcp-client-demo.mjs"
+  },
+  "keywords": [
+    "fmcsa",
+    "usdot",
+    "mc-number",
+    "dot-number-lookup",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "freight-broker",
+    "trucking",
+    "logistics",
+    "openapi"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

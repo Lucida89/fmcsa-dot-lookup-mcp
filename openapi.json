@@ -1,0 +1,134 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DOT Number Check — FMCSA Public Compliance Verification API",
+    "version": "1.0.0",
+    "description": "Verify US motor carriers and freight brokers by USDOT number, MC/MX/FF docket, company name, phone, or email. Returns objective FMCSA operating authority, live L&I BIPD/cargo/bond filings, SMS BASICs, shared-record cross-references, and 12-month change timelines."
+  },
+  "servers": [
+    {
+      "url": "https://api.dotnumbercheck.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/lookup": {
+      "get": {
+        "summary": "Auto-detecting carrier lookup (USDOT, MC, Name, Phone, Email)",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "21800"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "dot",
+                "mc",
+                "name",
+                "phone",
+                "email"
+              ],
+              "default": "auto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matched carrier dossier and/or disambiguation list"
+          },
+          "402": {
+            "description": "Daily keyless or free-tier quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/v1/carriers/{dot}": {
+      "get": {
+        "summary": "Get full enriched compliance dossier by USDOT number",
+        "parameters": [
+          {
+            "name": "dot",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "208065"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Full carrier dossier"
+          },
+          "404": {
+            "description": "Carrier not found"
+          }
+        }
+      }
+    },
+    "/api/v1/carriers/{dot}/related": {
+      "get": {
+        "summary": "Objective FMCSA shared-record cross-reference (matching address, phone, or email)",
+        "parameters": [
+          {
+            "name": "dot",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "3849201"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Linked DOT/MC entities and objective FMCSA filing notices"
+          }
+        }
+      }
+    },
+    "/api/v1/bulk": {
+      "post": {
+        "summary": "Bulk lookup up to 25 DOT/MC numbers (free preview 5 rows; JSON or CSV)",
+        "responses": {
+          "200": {
+            "description": "Bulk verification results"
+          }
+        }
+      }
+    },
+    "/api/v1/keys/register": {
+      "post": {
+        "summary": "Self-service free API key registration (300 requests/day)",
+        "responses": {
+          "201": {
+            "description": "Newly created API key (shown once)"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "Streamable HTTP Model Context Protocol (MCP) JSON-RPC 2.0 endpoint",
+        "responses": {
+          "200": {
+            "description": "MCP JSON-RPC 2.0 response"
+          },
+          "402": {
+            "description": "Daily keyless MCP trial quota (20/day) exceeded"
+          }
+        }
+      }
+    }
+  }
+}

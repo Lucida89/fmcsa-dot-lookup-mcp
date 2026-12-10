@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.dotnumbercheck/fmcsa-mcp",
+  "title": "DOT Number Check — FMCSA USDOT & MC Carrier Verification",
+  "description": "Free keyless Streamable HTTP MCP server for verifying 4.54M+ U.S. FMCSA motor carriers and freight brokers by USDOT, MC/MX/FF docket, company name, phone, or email, including live L&I insurance policies and shared census records.",
+  "version": "1.0.0",
+  "websiteUrl": "https://dotnumbercheck.com/api-docs",
+  "repository": {
+    "url": "https://github.com/Lucida89/fmcsa-dot-lookup-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.dotnumbercheck.com/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional free API key for 300 daily calls (omit for keyless 20 MCP calls/day trial)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
